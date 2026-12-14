@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike spare parts POS: what each user can do</title>
+<style>
+:root{--ink:#1F2329;--muted:#5B6470;--line:#DDE0E5;--bg:#F3F4F6;--soft:#F7F8FA;--accent:#E8742A}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+header{display:flex;align-items:center;gap:12px;padding:16px 22px;flex-wrap:wrap;background:#1F2329;color:#fff}
+.logo{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;place-items:center}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--accent);display:block}
+header h1{font-size:22px;margin:0}
+header .sub{color:#AEB4BC;font-size:14px}
+.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid #4A515B;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
+.btn.on{background:var(--accent);border-color:var(--accent)}
+.btn.danger{color:#F3A99F}
+.btn.small{border-color:var(--line);color:var(--ink);background:#fff;padding:4px 12px;font-size:13px}
+#saved{font-size:12px;color:#AEB4BC}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 22px 0;max-width:1200px;margin:0 auto}
+.ut{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;text-align:left;min-width:150px;border-top:4px solid var(--c,#5B6470)}
+.ut b{display:block;font-size:16px}
+.ut small{color:var(--muted);font-size:12.5px}
+.ut.on{background:var(--c,#1F2329);color:#fff;border-color:var(--c,#1F2329)}
+.ut.on small{color:rgba(255,255,255,.85)}
+main{max-width:1200px;margin:14px auto 30px;background:#fff;border-radius:16px;padding:24px 28px}
+h2{font-size:26px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 16px}
+.muted{color:var(--muted)}
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;position:relative;padding-bottom:14px}
+.step::before{content:"";position:absolute;left:26px;top:52px;bottom:0;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.badge{width:54px;height:54px;border-radius:14px;color:#fff;display:grid;place-items:center;text-align:center;line-height:1}
+.badge small{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;opacity:.85}
+.badge b{display:block;font-size:20px}
+.card{background:var(--soft);border-radius:12px;padding:12px 16px}
+.card h3{margin:0 0 6px;font-size:17px}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.feats li{display:flex;gap:8px;align-items:baseline}
+.feats li::before{content:"✓";color:var(--muted);font-weight:700}
+.fx{position:relative;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.fx .nm{flex:1;min-width:0}
+.dots{border:0;background:none;border-radius:6px;width:28px;height:24px;line-height:1;font-size:18px;color:var(--muted);opacity:.55;flex:none;align-self:center}
+.feats li:hover .dots,.dots:focus,.dots.open{opacity:1;background:#E9EBEE}
+.menu{position:absolute;right:0;top:26px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:4px;min-width:170px;display:grid}
+.menu button{border:0;background:none;text-align:left;padding:7px 10px;border-radius:7px;font-size:14px}
+.menu button:hover{background:var(--soft)}
+.menu .rm{color:#B03A2E}
+.fnote{flex-basis:100%;font-size:13px;color:var(--muted);font-style:italic;margin-left:2px}
+.fedit{flex-basis:100%;display:grid;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.fedit textarea{width:100%;min-height:60px;border:1px solid #C9CDD3;border-radius:8px;padding:5px 8px;font:inherit}
+.fedit .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fedit button{border:1px solid var(--line);background:#fff;border-radius:6px;height:30px;padding:0 12px}
+.fedit button.ok{background:var(--ink);color:#fff;border-color:var(--ink)}
+.addfeat{border:0;background:none;color:var(--muted);padding:4px 0 0;font-size:13.5px;text-decoration:underline}
+.add{font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ucard{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:14px 16px}
+.ucard h3{margin:0;font-size:18px;color:var(--c)}
+.ucard ol{margin:8px 0 10px;padding-left:22px}
+.ucard ol li{padding:1px 0}
+.ucard button{border:0;background:none;color:var(--ink);font-weight:700;padding:0;text-decoration:underline}
+.editonly{display:none}
+body.editing .editonly{display:block}
+body.editing .viewonly{display:none}
+input[type=text]{border:1px solid #C9CDD3;border-radius:8px;padding:5px 8px;background:#fff;min-width:0;width:100%}
+.frow{display:flex;gap:8px;align-items:center;margin-top:6px}
+.frow label{font-size:12.5px;white-space:nowrap;display:flex;gap:4px;align-items:center}
+.rowbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rowbtns button,.x{border:1px solid var(--line);background:#fff;border-radius:6px;height:30px;padding:0 10px}
+.x{flex:none}
+.notice{background:#FFF4E8;border:1px solid #F3C9A4;border-radius:10px;padding:8px 12px;font-size:13.5px;margin:8px 0 14px}
+@media (max-width:700px){main{padding:16px;margin:12px}.ut{min-width:0;flex:1}}
+@media print{.tools,#tabs,.editonly{display:none!important}body{background:#fff}main{margin:0;padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i></i></div>
+  <h1 id="ttl">Bike spare parts POS</h1>
+  <span class="sub" id="subttl"></span>
+  <div class="tools">
+    <span id="saved"></span>
+    <button class="btn" id="bEdit">✎ Edit</button>
+    <button class="btn" id="bDownload" title="Save a copy of this page with your changes inside">Download HTML</button>
+    <button class="btn" id="bExport">Export JSON</button>
+    <button class="btn" id="bImport">Import JSON</button>
+    <button class="btn" id="bPrint">Print</button>
+    <button class="btn danger" id="bReset">Reset</button>
+    <input type="file" id="fImport" accept=".json,application/json" hidden>
+  </div>
+</header>
+<nav id="tabs" aria-label="User types"></nav>
+<main id="main"></main>
+<script id="pos-data" type="application/json">{"title": "Bike spare parts POS", "subtitle": "What each user type can do after they log in", "users": [{"id": "cashier", "name": "Cashier", "color": "2F7D6B", "who": "Serves customers at the counter, from login to closing the shift.", "steps": [{"t": "Log in to the system", "feats": [{"n": "User name and PIN", "addon": false}, {"n": "Pick the counter", "addon": false}, {"n": "Staff card or fingerprint login", "addon": false}]}, {"t": "Start the shift", "feats": [{"n": "Shift opens with time and counter", "addon": false}, {"n": "Only one open shift per counter", "addon": false}]}, {"t": "Confirm the opening balance", "feats": [{"n": "Count cash by note and coin", "addon": false}, {"n": "Enter the real amount and a reason if it differs", "addon": false}, {"n": "Difference sent to the owner", "addon": false}]}, {"t": "Find the customer", "feats": [{"n": "Walk-in or saved customer by phone number", "addon": false}, {"n": "Customer type: retail, garage or wholesale", "addon": false}]}, {"t": "Scan barcode or select the product", "feats": [{"n": "Barcode scan", "addon": false}, {"n": "Search by part name", "addon": false}, {"n": "Pick from a product list with photos", "addon": false}]}, {"t": "Filter by category or unique code", "feats": [{"n": "Category: engine, brakes, electrical, body, tyres, oils", "addon": false}, {"n": "Unique code or part number search", "addon": false}, {"n": "Filter by bike brand and model", "addon": false}, {"n": "Filter by part brand", "addon": false}, {"n": "Show other parts that fit the same bike", "addon": false}]}, {"t": "Check price, stock and shelf", "feats": [{"n": "Price and stock left", "addon": false}, {"n": "Rack or shelf location", "addon": false}, {"n": "Stock in other branches", "addon": false}, {"n": "Matching or replacement parts", "addon": false}]}, {"t": "Set quantity, unit or weight", "feats": [{"n": "Quantity in pieces, pairs or sets", "addon": false}, {"n": "Sell by litre or metre: oil, cable, chain", "addon": false}, {"n": "Weighing scale link for loose nuts and bolts", "addon": false}]}, {"t": "Give a discount", "feats": [{"n": "Item or bill discount", "addon": false}, {"n": "Price level: retail, garage or wholesale", "addon": false}, {"n": "Discount limit for each cashier", "addon": false}, {"n": "Owner approval above the limit", "addon": false}]}, {"t": "List and recheck the full bill", "feats": [{"n": "Bill list with line totals", "addon": false}, {"n": "Edit or remove a line", "addon": false}, {"n": "Recheck the total with the customer", "addon": false}, {"n": "Show the bill on a customer display", "addon": false}, {"n": "Hold the bill and serve the next customer", "addon": false}, {"n": "Turn a quotation into a bill", "addon": false}]}, {"t": "Take the payment", "feats": [{"n": "Cash", "addon": false}, {"n": "Card", "addon": false}, {"n": "QR or bank transfer", "addon": false}, {"n": "Cheque with bank and date", "addon": false}, {"n": "Credit for garages", "addon": false}, {"n": "Advance or deposit for special orders", "addon": false}, {"n": "Split one bill across several payment types", "addon": false}, {"n": "Part payment with the rest on credit", "addon": false}, {"n": "Change to give back", "addon": false}, {"n": "Credit limit check", "addon": false}]}, {"t": "Print the bill", "feats": [{"n": "Printed bill with shop details", "addon": false}, {"n": "Reprint a bill", "addon": false}, {"n": "Exchange period on the bill", "addon": false}, {"n": "Sale saved and stock reduced", "addon": false}, {"n": "Keeps billing when the internet drops", "addon": false}, {"n": "Tax invoice for business customers", "addon": true}, {"n": "Receipt by SMS or WhatsApp", "addon": true}]}, {"t": "Hand over the goods", "feats": [{"n": "Hand over at the counter", "addon": false}, {"n": "Send to packing for delivery", "addon": false}, {"n": "Delivery note and yard gate pass for goods collected from the yard", "addon": true}]}, {"t": "Check the delivery status", "feats": [{"n": "Status: packed, sent, delivered", "addon": false}, {"n": "Delivery update to the customer by SMS or WhatsApp", "addon": true}]}, {"t": "Exchange and repair", "feats": [{"n": "Find the original bill by number or phone", "addon": false}, {"n": "Check the exchange period by bill or serial number", "addon": false}, {"n": "Exchange against the original bill", "addon": false}, {"n": "Refund within the cashier's limit", "addon": false}, {"n": "Repair job: received, sent to agent, ready, collected", "addon": false}]}, {"t": "Close the shift", "feats": [{"n": "Count the closing cash by note and coin", "addon": false}, {"n": "Cash, card, cheque and credit totals", "addon": false}, {"n": "Expected against counted cash, with a difference report", "addon": false}, {"n": "Print the shift report: sales by payment type, exchanges, discounts and voids", "addon": false}, {"n": "Shift sent to the owner for sign-off", "addon": false}]}]}, {"id": "stock", "name": "Stock keeper", "color": "B8860B", "who": "Orders, receives, stores and counts parts, and looks after the yard.", "steps": [{"t": "Log in to the system", "feats": [{"n": "User name and PIN", "addon": false}]}, {"t": "Check low stock alerts", "feats": [{"n": "Reorder level for each part", "addon": false}, {"n": "Fast and slow moving parts list", "addon": false}]}, {"t": "Create a purchase order", "feats": [{"n": "Purchase order to a supplier", "addon": false}, {"n": "Supplier price list", "addon": false}, {"n": "Suggested quantity from past sales", "addon": false}, {"n": "Sent to the owner for approval", "addon": false}, {"n": "Print or email the order", "addon": false}, {"n": "Track what is still to come", "addon": false}]}, {"t": "Receive stock (GRN)", "feats": [{"n": "Supplier invoice number and date", "addon": false}, {"n": "Goods received note", "addon": false}, {"n": "Quantity and condition check", "addon": false}, {"n": "Record the cost price", "addon": false}, {"n": "Serial numbers for batteries and electrical parts", "addon": false}, {"n": "Return to supplier note", "addon": false}]}, {"t": "Print barcode labels", "feats": [{"n": "Barcode labels with price", "addon": false}, {"n": "Labels for parts without a barcode", "addon": false}]}, {"t": "Put on the shelf", "feats": [{"n": "Rack and bin location", "addon": false}, {"n": "Yard location for big items like tyres", "addon": false}]}, {"t": "Move stock", "feats": [{"n": "Between store, yard and counter", "addon": false}, {"n": "Between branches, shown as in transit", "addon": false}]}, {"t": "Count the stock", "feats": [{"n": "Full count or one shelf at a time", "addon": false}, {"n": "Count with a phone or scanner", "addon": false}, {"n": "Difference report", "addon": false}]}, {"t": "Record damaged or missing parts", "feats": [{"n": "Damage and loss reasons", "addon": false}, {"n": "Owner approval above a set value", "addon": false}]}, {"t": "Pick goods for delivery or yard", "feats": [{"n": "Pick list from the bill", "addon": false}, {"n": "Check the yard gate pass", "addon": true}, {"n": "Delivery note", "addon": true}]}, {"t": "Update the delivery status", "feats": [{"n": "Packed, sent, delivered", "addon": false}]}, {"t": "Check the stock value", "feats": [{"n": "Stock value report", "addon": false}]}]}, {"id": "owner", "name": "Owner", "color": "C0392B", "who": "Approves, sets prices and handles the money.", "steps": [{"t": "Log in to the system", "feats": [{"n": "Login on phone or computer", "addon": false}, {"n": "Two-step sign-in", "addon": false}]}, {"t": "Check the dashboard", "feats": [{"n": "Today's sales and profit", "addon": false}, {"n": "Cash in hand and in the bank", "addon": false}, {"n": "Each branch side by side", "addon": false}]}, {"t": "Approve staff requests", "feats": [{"n": "Discounts above the limit, voids and refunds", "addon": false}, {"n": "Credit limits and price changes", "addon": false}, {"n": "Purchase orders and stock changes", "addon": false}, {"n": "Approve with PIN at the counter or on phone", "addon": false}]}, {"t": "Set prices and price levels", "feats": [{"n": "Cost and selling price", "addon": false}, {"n": "Retail, garage and wholesale prices", "addon": false}, {"n": "Bulk price change by brand or category", "addon": false}]}, {"t": "Choose suppliers", "feats": [{"n": "Supplier list and contacts", "addon": false}, {"n": "Compare supplier prices", "addon": false}]}, {"t": "Record expenses", "feats": [{"n": "Rent, bills, salaries and other costs", "addon": false}, {"n": "Petty cash", "addon": false}]}, {"t": "Pay suppliers", "feats": [{"n": "Supplier bills and due dates", "addon": false}, {"n": "Pay by cash, cheque or bank", "addon": false}, {"n": "Cheques issued and their dates", "addon": false}]}, {"t": "Collect credit dues", "feats": [{"n": "Who owes how much", "addon": false}, {"n": "Customer statement", "addon": false}, {"n": "Cheques received and banking dates", "addon": false}, {"n": "Reminder by SMS or WhatsApp", "addon": true}]}, {"t": "Check cash and bank", "feats": [{"n": "Daily cash against shift reports", "addon": false}, {"n": "Sign off each shift", "addon": false}, {"n": "Bank deposits", "addon": false}]}, {"t": "Check profit and loss", "feats": [{"n": "Daily and monthly profit", "addon": false}, {"n": "Profit by brand or category", "addon": false}, {"n": "Tax report", "addon": false}]}, {"t": "Check the reports", "feats": [{"n": "Sales, stock and staff reports", "addon": false}, {"n": "Best and slow selling parts", "addon": false}, {"n": "Export to Excel or PDF", "addon": false}]}, {"t": "Check activity history", "feats": [{"n": "Who did what and when", "addon": false}]}, {"t": "Set sales targets", "feats": [{"n": "Sales targets for staff", "addon": false}]}]}, {"id": "admin", "name": "System admin", "color": "1F2329", "who": "Sets up the system and controls who can do what.", "steps": [{"t": "Log in to the system", "feats": [{"n": "Separate admin login", "addon": false}]}, {"t": "Set up shop details and branches", "feats": [{"n": "Shop name, address and logo on the bill", "addon": false}, {"n": "Counters", "addon": false}, {"n": "More branches", "addon": false}]}, {"t": "Set taxes and payment types", "feats": [{"n": "Tax rates", "addon": false}, {"n": "Payment types: cash, card, QR, cheque, credit", "addon": false}, {"n": "Tax invoice setup", "addon": true}]}, {"t": "Connect devices", "feats": [{"n": "Bill printer and cash drawer", "addon": false}, {"n": "Barcode scanner", "addon": false}, {"n": "Label printer", "addon": false}, {"n": "Weighing scale", "addon": false}, {"n": "Customer display", "addon": false}]}, {"t": "Set up products", "feats": [{"n": "Categories: engine, brakes, electrical, body, tyres, oils", "addon": false}, {"n": "Bike brands and models", "addon": false}, {"n": "Units: piece, pair, set, litre, metre", "addon": false}, {"n": "Import the product list from Excel", "addon": false}]}, {"t": "Create staff logins", "feats": [{"n": "A login for each staff member", "addon": false}]}, {"t": "Set user types and permissions", "feats": [{"n": "Cashier, stock keeper and owner", "addon": false}, {"n": "Discount and refund limits", "addon": false}, {"n": "Custom permissions", "addon": false}]}, {"t": "Set up messages", "feats": [{"n": "SMS and WhatsApp setup", "addon": true}]}, {"t": "Back up the data", "feats": [{"n": "Automatic daily backup", "addon": false}, {"n": "Restore from a backup", "addon": false}]}, {"t": "Lock a login when staff leave", "feats": [{"n": "Lock the login", "addon": false}]}, {"t": "Check the activity log", "feats": [{"n": "Who did what and when", "addon": false}]}]}], "rev": "d0ae3228"}</script>
+<script>
+(function(){
+"use strict";
+var ORIG = JSON.parse(document.getElementById('pos-data').textContent);
+var KEY = 'pos-bike-steps-' + (ORIG.rev || 'v1');
+var S, storeOK = true, view = null, editing = false, menuAt = null, fEdit = null, fMode = null, fNew = false;
+function clone(o){return JSON.parse(JSON.stringify(o));}
+try { var raw = localStorage.getItem(KEY); S = raw ? JSON.parse(raw) : clone(ORIG); } catch(e){ storeOK = false; S = clone(ORIG); }
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function user(id){for(var i=0;i<S.users.length;i++) if(S.users[i].id===id) return S.users[i]; return null;}
+function uid(){return 'u'+Math.random().toString(36).slice(2,8);}
+function armed(btn, txt){
+  if(btn.dataset.armed) return true;
+  var old = btn.textContent; btn.dataset.armed = '1'; btn.textContent = txt;
+  setTimeout(function(){ if(btn.isConnected && btn.dataset.armed){ delete btn.dataset.armed; btn.textContent = old; } }, 3500);
+  return false;
+}
+var timer;
+function save(){
+  clearTimeout(timer);
+  timer = setTimeout(function(){
+    if(!storeOK){ $('saved').textContent = 'Not kept in this browser. Use Download HTML.'; return; }
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); $('saved').textContent = 'Saved in this browser'; }
+    catch(e){ storeOK = false; $('saved').textContent = 'Could not save here. Use Download HTML.'; }
+  }, 250);
+}
+
+function renderTabs(){
+  var h = '<button class="ut'+(!view?' on':'')+'" data-go="1"><b>Overview</b><small>All user types</small></button>';
+  S.users.forEach(function(u){
+    h += '<button class="ut'+(view===u.id?' on':'')+'" style="--c:#'+esc(u.color)+'" data-u="'+u.id+'"><b>'+esc(u.name)+'</b><small>'+u.steps.length+' steps</small></button>';
+  });
+  $('tabs').innerHTML = h;
+}
+
+function renderOverview(){
+  var h = '<h2>'+esc(S.title)+'</h2><p class="lead">Each user type logs in to the system and then works through these steps. Open a user type to see the features in each step.</p>';
+  if(!storeOK) h += '<div class="notice">This browser does not keep changes on this page. Use Download HTML to save a copy with your changes.</div>';
+  h += '<div class="grid4">';
+  S.users.forEach(function(u){
+    h += '<div class="ucard" style="--c:#'+esc(u.color)+'"><h3>'+esc(u.name)+'</h3><div class="muted" style="font-size:13.5px">'+esc(u.who)+'</div><ol>'+u.steps.map(function(s){return '<li>'+esc(s.t)+'</li>';}).join('')+'</ol><button data-u="'+u.id+'">See the features</button></div>';
+  });
+  h += '</div><p class="editonly" style="margin-top:16px"><button class="btn small" data-act="adduser">+ Add a user type</button></p>';
+  h += '<p class="muted" style="margin-top:18px;font-size:13.5px"><span class="add">Add-on</span> marks an add-on service. Use the ⋯ menu on any feature to add, edit, remove or add a note. Turn on Edit to change the steps. Changes stay in this browser, and Download HTML saves a copy of the page with them inside.</p>';
+  $('main').innerHTML = h;
+}
+
+function stepsHTML(u){
+  var N = u.steps.length;
+  return u.steps.map(function(s,i){
+    var h = '<div class="step"><div class="badge" style="background:#'+esc(u.color)+'"><span><small>STEP</small><b>'+(i+1)+'</b></span></div><div class="card">';
+    h += '<div class="viewonly"><h3>'+esc(s.t)+'</h3><ul class="feats">'+s.feats.map(function(f,j){return featHTML(f,i,j);}).join('')+'</ul>'+(s.feats.length?'':'<button class="addfeat" data-fadd="'+i+':-1">+ Add a feature</button>')+'</div>';
+    h += '<div class="editonly"><input type="text" data-st="'+i+'" value="'+esc(s.t)+'" aria-label="Step name" style="font-weight:700">';
+    s.feats.forEach(function(f,j){
+      h += '<div class="frow"><input type="text" data-fn="'+i+':'+j+'" value="'+esc(f.n)+'" aria-label="Feature"><label><input type="checkbox" data-fa="'+i+':'+j+'"'+(f.addon?' checked':'')+'> Add-on</label><button class="x" data-delf="'+i+':'+j+'" aria-label="Delete feature">✕</button></div>'+(f.note?'<div class="fnote" style="margin:2px 0 0 4px">Note: '+esc(f.note)+'</div>':'');
+    });
+    h += '<div class="rowbtns"><button data-addf="'+i+'">+ Feature</button><button data-mv="'+i+'" data-d="-1"'+(i===0?' disabled':'')+'>↑ Up</button><button data-mv="'+i+'" data-d="1"'+(i===N-1?' disabled':'')+'>↓ Down</button><button data-ins="'+i+'">+ Step after</button><button data-del="'+i+'">✕ Delete step</button></div></div>';
+    return h + '</div></div>';
+  }).join('');
+}
+
+function featHTML(f,i,j){
+  var k = i+':'+j, h = '<li class="fx"><span class="nm">'+esc(f.n)+(f.addon?' <span class="add">Add-on</span>':'')+'</span>';
+  h += '<button class="dots'+(menuAt===k?' open':'')+'" data-dots="'+k+'" aria-label="Feature options" aria-haspopup="menu" aria-expanded="'+(menuAt===k)+'">⋯</button>';
+  if(menuAt===k) h += '<div class="menu" role="menu"><button role="menuitem" data-fadd="'+k+'">＋ Add a feature below</button><button role="menuitem" data-fed="'+k+'">✎ Edit</button><button role="menuitem" data-fnote="'+k+'">🗒 '+(f.note?'Edit note':'Add a note')+'</button><button role="menuitem" class="rm" data-frm="'+k+'">✕ Remove</button></div>';
+  if(f.note && !(fEdit===k && fMode==='note')) h += '<div class="fnote">Note: '+esc(f.note)+'</div>';
+  if(fEdit===k && fMode==='edit') h += '<div class="fedit"><input type="text" id="fedText" value="'+esc(f.n)+'" aria-label="Feature name"><div class="row"><label style="font-size:13px"><input type="checkbox" id="fedAdd"'+(f.addon?' checked':'')+'> Add-on service</label><span style="flex:1"></span><button data-fcancel="1">Cancel</button><button class="ok" data-fsave="1">Save</button></div></div>';
+  if(fEdit===k && fMode==='note') h += '<div class="fedit"><textarea id="fedNote" aria-label="Note" placeholder="Write a note about this feature…">'+esc(f.note||'')+'</textarea><div class="row">'+(f.note?'<button data-fnoteclear="1">Delete note</button>':'')+'<span style="flex:1"></span><button data-fcancel="1">Cancel</button><button class="ok" data-fsave="1">Save</button></div></div>';
+  return h + '</li>';
+}
+function focusEditor(){ var el = $('fedText') || $('fedNote'); if(el){ el.focus(); if(el.select && el.id==='fedText') el.select(); } }
+function closeFeat(){ var u = user(view); if(fNew && u && fEdit){ var q = pair(fEdit), f = u.steps[q[0]].feats[q[1]]; if(f && !f.n.trim()) u.steps[q[0]].feats.splice(q[1],1); } fEdit = null; fMode = null; fNew = false; }
+function saveFeat(){
+  var u = user(view); if(!u || !fEdit) return;
+  var q = pair(fEdit), f = u.steps[q[0]].feats[q[1]];
+  if(fMode==='edit'){ var v = $('fedText').value.trim(); if(!v){ $('fedText').focus(); return; } f.n = v; f.addon = $('fedAdd').checked; }
+  if(fMode==='note'){ var nv = $('fedNote').value.trim(); if(nv) f.note = nv; else delete f.note; }
+  fNew = false; fEdit = null; fMode = null; save(); redraw();
+}
+function renderUser(u){
+  var h = '<div class="viewonly"><h2 style="color:#'+esc(u.color)+'">'+esc(u.name)+'</h2><p class="lead">'+esc(u.who)+'</p></div>';
+  h += '<div class="editonly" style="margin-bottom:14px"><div class="frow"><input type="text" data-uf="name" value="'+esc(u.name)+'" aria-label="User type name" style="font-weight:700;font-size:18px"></div><div class="frow"><input type="text" data-uf="who" value="'+esc(u.who)+'" aria-label="Who they are"></div></div>';
+  h += '<div class="steps" id="steps">'+stepsHTML(u)+'</div>';
+  h += '<p class="editonly"><button class="btn small" data-act="addstep">+ Add a step at the end</button> <button class="btn small" data-act="deluser" style="color:#B03A2E">Delete this user type</button></p>';
+  $('main').innerHTML = h;
+}
+function renderMain(){ var u = view && user(view); if(u) renderUser(u); else { view = null; renderOverview(); } }
+function render(){ renderTabs(); renderMain(); }
+function redraw(){ var u = user(view); if(u && $('steps')) $('steps').innerHTML = stepsHTML(u); }
+function pair(v){ var p = v.split(':'); return [+p[0], +p[1]]; }
+
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-go],[data-u],[data-mv],[data-del],[data-ins],[data-act],[data-addf],[data-delf],[data-dots],[data-fadd],[data-fed],[data-fnote],[data-frm],[data-fsave],[data-fcancel],[data-fnoteclear]');
+  if(!t){ if(menuAt && !e.target.closest('.menu')){ menuAt = null; redraw(); } return; }
+  var d = t.dataset, u = view && user(view);
+  if(d.dots && u){ var was = menuAt === d.dots; if(fEdit) closeFeat(); menuAt = was ? null : d.dots; redraw(); if(menuAt){ var m = document.querySelector('.menu button'); if(m) m.focus(); } return; }
+  if(d.fadd && u){ var a = pair(d.fadd); closeFeat(); var at = a[1] + 1; u.steps[a[0]].feats.splice(at, 0, {n:'', addon:false}); menuAt = null; fEdit = a[0]+':'+at; fMode = 'edit'; fNew = true; redraw(); focusEditor(); return; }
+  if(d.fed && u){ closeFeat(); menuAt = null; fEdit = d.fed; fMode = 'edit'; redraw(); focusEditor(); return; }
+  if(d.fnote && u){ closeFeat(); menuAt = null; fEdit = d.fnote; fMode = 'note'; redraw(); focusEditor(); return; }
+  if(d.frm && u){ if(!armed(t,'Click again to remove')) return; var r = pair(d.frm); u.steps[r[0]].feats.splice(r[1],1); menuAt = null; save(); redraw(); return; }
+  if(d.fsave){ saveFeat(); return; }
+  if(d.fcancel){ closeFeat(); redraw(); return; }
+  if(d.fnoteclear && u && fEdit){ var c = pair(fEdit); delete u.steps[c[0]].feats[c[1]].note; fEdit = null; fMode = null; save(); redraw(); return; }
+  if(d.go){ view = null; render(); return; }
+  if(d.u){ menuAt = fEdit = fMode = null; fNew = false; view = d.u; render(); try{ window.scrollTo(0,0); }catch(err){} return; }
+  if(d.mv && u){ var i=+d.mv, j=i+(+d.d); if(j<0||j>=u.steps.length) return; var x=u.steps[i]; u.steps[i]=u.steps[j]; u.steps[j]=x; save(); redraw(); return; }
+  if(d.ins && u){ u.steps.splice(+d.ins+1,0,{t:'New step', feats:[]}); save(); redraw(); renderTabs(); return; }
+  if(d.del && u){ if(!armed(t,'Click again to delete')) return; u.steps.splice(+d.del,1); save(); redraw(); renderTabs(); return; }
+  if(d.addf && u){ u.steps[+d.addf].feats.push({n:'New feature', addon:false}); save(); redraw(); return; }
+  if(d.delf && u){ var q = pair(d.delf); u.steps[q[0]].feats.splice(q[1],1); save(); redraw(); return; }
+  if(d.act==='addstep' && u){ u.steps.push({t:'New step', feats:[]}); save(); redraw(); renderTabs(); return; }
+  if(d.act==='deluser' && u){ if(!armed(t,'Click again to delete this user type')) return; S.users = S.users.filter(function(x){return x!==u;}); save(); view = null; render(); return; }
+  if(d.act==='adduser'){ var id = uid(); S.users.push({id:id, name:'New user type', color:'5B6470', who:'What this user does.', steps:[{t:'Log in to the system', feats:[{n:'User name and PIN', addon:false}]}]}); save(); view = id; render(); return; }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape'){ if(fEdit){ closeFeat(); redraw(); } else if(menuAt){ var k = menuAt; menuAt = null; redraw(); var b = document.querySelector('[data-dots="'+k+'"]'); if(b) b.focus(); } }
+  if(e.key==='Enter' && e.target.id==='fedText'){ e.preventDefault(); saveFeat(); }
+});
+document.addEventListener('input', function(e){
+  var t = e.target, d = t.dataset, u = view && user(view);
+  if(!u) return;
+  if(d.st !== undefined){ u.steps[+d.st].t = t.value; save(); return; }
+  if(d.fn){ var q = pair(d.fn); u.steps[q[0]].feats[q[1]].n = t.value; save(); return; }
+  if(d.uf){ u[d.uf] = t.value; save(); renderTabs(); return; }
+});
+document.addEventListener('change', function(e){
+  var t = e.target, d = t.dataset, u = view && user(view);
+  if(d.fa && u){ var q = pair(d.fa); u.steps[q[0]].feats[q[1]].addon = t.checked; save(); return; }
+  if(t.id==='fImport'){ var f = t.files[0]; if(!f) return; var rd = new FileReader(); rd.onload = function(){ try{ var o = JSON.parse(rd.result); if(!o.users || !o.users.every(function(x){return Array.isArray(x.steps);})) throw 0; S = o; save(); view = null; render(); } catch(err){ $('saved').textContent = 'That file is not an export from this page.'; } t.value=''; }; rd.readAsText(f); }
+});
+
+function download(name, text, type){
+  try{ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text],{type:type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  catch(e){ $('saved').textContent = 'Downloads are not allowed here. Open the page as a file to download.'; }
+}
+$('bEdit').onclick = function(){ closeFeat(); menuAt = null; editing = !editing; document.body.classList.toggle('editing', editing); this.classList.toggle('on', editing); this.textContent = editing ? '✓ Done editing' : '✎ Edit'; renderMain(); };
+$('bPrint').onclick = function(){ try{ window.print(); }catch(e){} };
+$('bExport').onclick = function(){ download('pos-bike-parts-steps.json', JSON.stringify(S, null, 2), 'application/json'); };
+$('bImport').onclick = function(){ $('fImport').click(); };
+$('bReset').onclick = function(){ if(!armed(this,'Click again to reset')) return; S = clone(ORIG); try{ localStorage.removeItem(KEY); }catch(e){} view = null; render(); $('saved').textContent = 'Reset to the original'; delete this.dataset.armed; this.textContent = 'Reset'; };
+$('bDownload').onclick = function(){
+  var copy = clone(S); copy.rev = Math.random().toString(36).slice(2,10);
+  var doc = document.documentElement.cloneNode(true);
+  ['tabs','main','saved'].forEach(function(id){ var n = doc.querySelector('#'+id); if(n) n.innerHTML = ''; });
+  doc.querySelector('#pos-data').textContent = JSON.stringify(copy).replace(/</g,'\\u003c');
+  doc.querySelector('body').removeAttribute('class');
+  var eb = doc.querySelector('#bEdit'); if(eb){ eb.textContent = '✎ Edit'; eb.classList.remove('on'); }
+  download('POS-bike-parts-workflows.html', '<!DOCTYPE html>\n' + doc.outerHTML, 'text/html');
+};
+$('ttl').textContent = S.title || 'POS system';
+$('subttl').textContent = S.subtitle || '';
+render();
+})();
+</script>
+</body>
+</html>
